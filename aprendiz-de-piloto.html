@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aprendiz de piloto | Isaac Cardoso</title>
+  <meta name="description" content="Estudo de caso do Aprendiz de piloto: uma IA que aprende a pousar um foguete por reforço, com resultados medidos em 30 treinos.">
+  <meta name="theme-color" content="#070e22">
+  <link rel="canonical" href="https://isaac-cms.github.io/aprendiz-de-piloto.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://isaac-cms.github.io/aprendiz-de-piloto.html">
+  <meta property="og:title" content="Aprendiz de piloto">
+  <meta property="og:description" content="Uma IA que aprende a pousar um foguete do zero, na sua frente.">
+  <meta property="og:image" content="https://isaac-cms.github.io/assets/images/compartilhar.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="caso">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="caso__topo">
+    <nav class="menu" aria-label="Principal">
+      <a class="marca" href="index.html">Isaac Cardoso</a>
+      <a href="index.html#projetos">Voltar aos projetos</a>
+    </nav>
+    <h1>Aprendiz de piloto</h1>
+    <div class="duplas">
+      <p class="caso__resumo">Uma IA que nunca pilotou aprende a pousar um foguete por tentativa e erro, na frente de quem assiste.</p>
+      <div class="caso__dados">
+        <p class="tecnologias">Aprendizado por reforço, Q-learning, JavaScript, Canvas</p>
+        <div class="acoes"><a class="botao" href="https://isaac-cms.github.io/aprendiz-de-piloto/">Ver ela aprender</a><a href="https://github.com/isaac-cms/aprendiz-de-piloto">Ver o código</a></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="secao secao--clara">
+      <div class="duplas">
+        <h2>O desafio: ensinar sem dizer como se faz</h2>
+        <div>
+          <p>Ninguém mostra à IA quando frear ou para onde ir. Ela recebe só uma nota: pousar vale pontos, cair ou fugir da tela tira.</p>
+          <p>No começo, quase toda escolha é sorteio. Aos poucos, ela guarda o que funcionou em cada uma das 3.087 situações possíveis e passa a repetir as melhores escolhas.</p>
+        </div>
+      </div>
+      <div class="telas-celular">
+        <img src="assets/images/piloto-celular-1.jpg" width="750" height="1624" loading="lazy" alt="Início do treino no celular: foguetes caem no mar e a taxa está em 0%">
+        <img src="assets/images/piloto-celular-2.jpg" width="750" height="1624" loading="lazy" alt="Setas mostram a escolha que a IA prefere em cada ponto do céu">
+        <img src="assets/images/piloto-celular-3.jpg" width="750" height="1624" loading="lazy" alt="Disputa entre a pessoa e a IA, com botões de toque">
+      </div>
+    </section>
+
+    <section class="secao">
+      <h2>Quatro decisões do código</h2>
+      <div class="decisoes decisoes--fim">
+        <article><h3>Voltar a arriscar</h3><p>Quando o vento mudava, a IA às vezes travava em 54%, porque já não experimentava. Agora ela mantém o que sabe e volta a explorar.</p></article>
+        <article><h3>Tabela em vez de rede neural</h3><p>Para um problema deste tamanho, a tabela aprende rápido e deixa mostrar na tela o que a IA escolheria em cada ponto.</p></article>
+        <article><h3>Prova separada do treino</h3><p>Durante o treino, ela ainda arrisca. Por isso o resultado é medido depois, em voos novos e sem sorteio.</p></article>
+        <article><h3>Sorteio que se repete</h3><p>O mesmo número inicial gera o mesmo treino. Assim, um teste que passa hoje não falha amanhã por acaso.</p></article>
+      </div>
+    </section>
+
+    <section class="secao secao--clara">
+      <div class="duplas">
+        <div>
+          <h2>O que os testes mostraram</h2>
+          <p>Repeti o treino 30 vezes e avaliei cada IA em 500 voos novos. Com 2 mil voos de treino, a mediana chegou a 97% de pousos. A pior ficou em 84%.</p>
+          <p>Com um vento forte que ela não conhecia, a mediana caiu para 36%. Depois de mais 4 mil voos, voltou a 94%.</p>
+        </div>
+        <div>
+          <h2>Limites</h2>
+          <ul class="limites">
+            <li>Ela só sabe pousar neste jogo.</li>
+            <li>Gravidade alta e vento forte juntos ainda são difíceis: a mediana fica em 46%.</li>
+            <li>A física é simplificada: a nave não gira e o combustível não acaba.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contato contato--curto">
+    <a class="contato__email" href="mailto:isaac0410morais@gmail.com">isaac0410morais@gmail.com</a>
+    <a href="index.html#projetos">Ver outros projetos</a>
+  </footer>
+</body>
+</html>
