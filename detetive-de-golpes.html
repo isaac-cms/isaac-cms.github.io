@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detetive de golpes | Isaac Cardoso</title>
+  <meta name="description" content="Estudo de caso do Detetive de golpes: regras, modelo treinado, API e uma página que analisa mensagens sem enviá-las.">
+  <meta name="theme-color" content="#070e22">
+  <link rel="canonical" href="https://isaac-cms.github.io/detetive-de-golpes.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://isaac-cms.github.io/detetive-de-golpes.html">
+  <meta property="og:title" content="Detetive de golpes">
+  <meta property="og:description" content="Analisa mensagens suspeitas e explica cada sinal de golpe.">
+  <meta property="og:image" content="https://isaac-cms.github.io/assets/images/compartilhar.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="caso">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="caso__topo">
+    <nav class="menu" aria-label="Principal">
+      <a class="marca" href="index.html">Isaac Cardoso</a>
+      <a href="index.html#projetos">Voltar aos projetos</a>
+    </nav>
+    <h1>Detetive de golpes</h1>
+    <div class="duplas">
+      <p class="caso__resumo">Ferramenta que lê uma mensagem suspeita em português, mostra o nível de risco e explica cada sinal que encontrou.</p>
+      <div class="caso__dados">
+        <p class="tecnologias">Python, scikit-learn, FastAPI, PostgreSQL, Docker</p>
+        <div class="acoes"><a class="botao" href="https://isaac-cms.github.io/detetive-de-golpes/">Testar o detetive</a><a href="https://github.com/isaac-cms/detetive-de-golpes">Ver o código</a></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="secao secao--clara">
+      <div class="duplas">
+        <h2>O desafio: dar uma resposta que a pessoa consiga conferir</h2>
+        <div>
+          <p>Dizer só "é golpe" não ensina nada, e um modelo sozinho não mostra por que chegou à resposta. Quem recebeu a mensagem precisa ver o que há de estranho nela.</p>
+          <p>Por isso o detetive soma duas fontes. As regras apontam o trecho e o motivo. O modelo reconhece textos parecidos com golpes que as regras não previram, mas nunca leva sozinho ao risco alto.</p>
+        </div>
+      </div>
+      <div class="telas-celular">
+        <img src="assets/images/detetive-celular-1.jpg" width="750" height="1624" loading="lazy" alt="Campo para colar a mensagem recebida, no celular">
+        <img src="assets/images/detetive-celular-2.jpg" width="750" height="1624" loading="lazy" alt="Resultado de risco alto para uma falsa taxa de encomenda, com os trechos marcados">
+        <img src="assets/images/detetive-celular-3.jpg" width="750" height="1624" loading="lazy" alt="Resultado de risco baixo para um aviso verdadeiro de código de verificação">
+      </div>
+    </section>
+
+    <section class="secao">
+      <h2>Quatro decisões do código</h2>
+      <div class="decisoes decisoes--fim">
+        <article><h3>A mensagem não sai do aparelho</h3><p>O mesmo código Python da API roda no navegador. Na API, o banco guarda risco e sinais, nunca o texto, e um teste confere isso.</p></article>
+        <article><h3>Treino pesado, uso leve</h3><p>O scikit-learn treina o modelo e exporta um arquivo de 46 KB. A previsão é uma conta em Python puro, sem instalar bibliotecas.</p></article>
+        <article><h3>Alerta não é pedido</h3><p>"Nunca informe sua senha" é um aviso legítimo. "Me informe sua senha" é golpe. As regras tratam as duas frases de forma diferente.</p></article>
+        <article><h3>Links lidos de verdade</h3><p>O programa separa o domínio real do endereço, e assim percebe quando o nome de um banco aparece só para enganar.</p></article>
+      </div>
+    </section>
+
+    <section class="secao secao--clara">
+      <div class="duplas">
+        <div>
+          <h2>O que os testes mostraram</h2>
+          <p>Em mensagens reais que ficaram fora do treino, ele achou 17 de 24 golpes e não deu nenhum alarme falso em 123 mensagens legítimas. Em tipos de golpe que nunca tinha visto, achou 32 de 36.</p>
+          <p>São 42 testes automatizados, que também rodam com PostgreSQL. Os dados de treino vêm de bases públicas, creditadas no repositório.</p>
+        </div>
+        <div>
+          <h2>Limites</h2>
+          <ul class="limites">
+            <li>Risco baixo não garante que a mensagem é segura.</li>
+            <li>Um pedido de Pix verdadeiro também pode gerar alerta.</li>
+            <li>Os grupos de teste são pequenos, e faltam mensagens reais de WhatsApp e SMS.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contato contato--curto">
+    <a class="contato__email" href="mailto:isaac0410morais@gmail.com">isaac0410morais@gmail.com</a>
+    <a href="index.html#projetos">Ver outros projetos</a>
+  </footer>
+</body>
+</html>

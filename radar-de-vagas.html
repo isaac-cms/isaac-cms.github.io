@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radar de vagas | Isaac Cardoso</title>
+  <meta name="description" content="Estudo de caso do Radar de vagas: compara currículo e vagas reais, com API, login, PostgreSQL e uma versão que roda no navegador.">
+  <meta name="theme-color" content="#070e22">
+  <link rel="canonical" href="https://isaac-cms.github.io/radar-de-vagas.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://isaac-cms.github.io/radar-de-vagas.html">
+  <meta property="og:title" content="Radar de vagas">
+  <meta property="og:description" content="Compara um currículo com vagas de tecnologia abertas agora e mostra o que falta.">
+  <meta property="og:image" content="https://isaac-cms.github.io/assets/images/compartilhar.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="caso">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="caso__topo">
+    <nav class="menu" aria-label="Principal">
+      <a class="marca" href="index.html">Isaac Cardoso</a>
+      <a href="index.html#projetos">Voltar aos projetos</a>
+    </nav>
+    <h1>Radar de vagas</h1>
+    <div class="duplas">
+      <p class="caso__resumo">Ferramenta que lê vagas de tecnologia abertas agora, compara com um currículo e mostra o que a pessoa já atende e o que falta.</p>
+      <div class="caso__dados">
+        <p class="tecnologias">Python, FastAPI, PostgreSQL, Alembic, Docker, JavaScript</p>
+        <div class="acoes"><a class="botao" href="https://isaac-cms.github.io/radar-de-vagas/">Testar o radar</a><a href="https://github.com/isaac-cms/radar-de-vagas">Ver o código</a></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="secao secao--clara">
+      <div class="duplas">
+        <h2>O desafio: cada empresa escreve a vaga de um jeito</h2>
+        <div>
+          <p>"Python, Java ou Node.js" pede uma tecnologia, não três. "Docker será um diferencial" não é exigência. E a letra C pode ser a linguagem ou só a letra.</p>
+          <p>O radar lê o anúncio por seções, separa o exigido do diferencial e junta as alternativas. Depois compara com o currículo, em que "estudando Docker" vale menos do que já ter usado.</p>
+        </div>
+      </div>
+      <div class="telas-celular">
+        <img src="assets/images/radar-celular-1.jpg" width="750" height="1624" loading="lazy" alt="Campo para colar o currículo, no celular">
+        <img src="assets/images/radar-celular-2.jpg" width="750" height="1624" loading="lazy" alt="Vagas ordenadas por compatibilidade, no celular">
+        <img src="assets/images/radar-celular-3.jpg" width="750" height="1624" loading="lazy" alt="Detalhe de uma vaga, com o que falta e o que a pessoa atende">
+      </div>
+    </section>
+
+    <section class="secao">
+      <h2>Quatro decisões do código</h2>
+      <div class="decisoes decisoes--fim">
+        <article><h3>Um motor, duas versões</h3><p>O mesmo pacote em Python roda no servidor e no navegador. Assim a página pública não tem custo e o currículo não sai do aparelho.</p></article>
+        <article><h3>Login sem guardar segredo</h3><p>O banco tem só o resumo da senha e do código de acesso. Cinco erros seguidos bloqueiam a conta por cinco minutos.</p></article>
+        <article><h3>Cada conta vê só o que é seu</h3><p>Toda consulta de candidatura filtra pela conta. Um teste tenta mexer na vaga de outra pessoa e recebe "não encontrada".</p></article>
+        <article><h3>Tabelas com histórico</h3><p>O banco muda por migrações, e o GitHub confere a cada envio se elas batem com o código.</p></article>
+      </div>
+    </section>
+
+    <section class="secao secao--clara">
+      <div class="duplas">
+        <div>
+          <h2>O que os testes mostraram</h2>
+          <p>Em 283 anúncios reais, separados dos que usei para ajustar o programa, ele encontrou 96% das tecnologias marcadas nas etiquetas. De 100 trechos sorteados, 99 estavam certos.</p>
+          <p>O uso com vagas do dia também revelou um erro: um anúncio com três requisitos lidos aparecia em primeiro. Agora a nota exige pelo menos quatro. São 51 testes automatizados.</p>
+        </div>
+        <div>
+          <h2>Limites</h2>
+          <ul class="limites">
+            <li>A nota compara habilidades técnicas e não prevê contratação.</li>
+            <li>Os pesos são uma escolha minha, sem calibração com seleções reais.</li>
+            <li>A versão completa ainda não recupera senha nem confirma e-mail.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contato contato--curto">
+    <a class="contato__email" href="mailto:isaac0410morais@gmail.com">isaac0410morais@gmail.com</a>
+    <a href="index.html#projetos">Ver outros projetos</a>
+  </footer>
+</body>
+</html>

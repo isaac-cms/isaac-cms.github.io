@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maestro no ar | Isaac Cardoso</title>
+  <meta name="description" content="Estudo de caso do Maestro no ar: harpa, teremim e bateria tocados com as mãos, com visão computacional e som criado no navegador.">
+  <meta name="theme-color" content="#070e22">
+  <link rel="canonical" href="https://isaac-cms.github.io/maestro-no-ar.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://isaac-cms.github.io/maestro-no-ar.html">
+  <meta property="og:title" content="Maestro no ar">
+  <meta property="og:description" content="Harpa, teremim e bateria tocados com as mãos na frente da câmera.">
+  <meta property="og:image" content="https://isaac-cms.github.io/assets/images/compartilhar.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="caso">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="caso__topo">
+    <nav class="menu" aria-label="Principal">
+      <a class="marca" href="index.html">Isaac Cardoso</a>
+      <a href="index.html#projetos">Voltar aos projetos</a>
+    </nav>
+    <h1>Maestro no ar</h1>
+    <div class="duplas">
+      <p class="caso__resumo">Três instrumentos que a pessoa toca mexendo as mãos na frente da câmera, direto no navegador e sem instalar nada.</p>
+      <div class="caso__dados">
+        <p class="tecnologias">JavaScript, visão computacional, Web Audio, Canvas</p>
+        <div class="acoes"><a class="botao" href="https://isaac-cms.github.io/maestro-no-ar/">Tocar agora</a><a href="https://github.com/isaac-cms/maestro-no-ar">Ver o código</a></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="secao secao--clara">
+      <div class="duplas">
+        <h2>O desafio: transformar imagens soltas em um gesto musical</h2>
+        <div>
+          <p>A câmera entrega algumas dezenas de imagens por segundo. Entre uma e outra, o dedo pode pular por cima de várias cordas, e a posição ainda treme mesmo com a mão parada.</p>
+          <p>O programa olha o trajeto inteiro do dedo e toca todas as cordas atravessadas, na ordem. Um filtro segura o tremor sem atrasar os movimentos rápidos.</p>
+        </div>
+      </div>
+      <div class="telas-celular">
+        <img src="assets/images/maestro-celular-1.jpg" width="750" height="1624" loading="lazy" alt="Harpa com sete cordas coloridas vibrando, no celular">
+        <img src="assets/images/maestro-celular-2.jpg" width="750" height="1624" loading="lazy" alt="Teremim com linhas de notas e o rastro de uma melodia, no celular">
+        <img src="assets/images/maestro-celular-3.jpg" width="750" height="1624" loading="lazy" alt="Bateria com seis peças coloridas, no celular">
+      </div>
+    </section>
+
+    <section class="secao">
+      <h2>Quatro decisões do código</h2>
+      <div class="decisoes decisoes--fim">
+        <article><h3>A corda é uma conta</h3><p>A harpa simula uma corda com o método de Karplus-Strong, sem arquivos de áudio, e um filtro de ajuste fino deixa a nota afinada.</p></article>
+        <article><h3>Privacidade garantida pela página</h3><p>A biblioteca de visão mais nova envia métricas de uso. Fixei uma versão sem esse envio e proibi a página de falar com outros sites.</p></article>
+        <article><h3>Cada mão tem identidade</h3><p>O modelo pode trocar a ordem das mãos de uma imagem para outra. O programa liga cada mão à posição anterior mais próxima.</p></article>
+        <article><h3>Ninguém fica de fora</h3><p>Mão, mouse, toque e teclado usam as mesmas funções dos instrumentos. Quem não tem câmera toca do mesmo jeito.</p></article>
+      </div>
+    </section>
+
+    <section class="secao secao--clara">
+      <div class="duplas">
+        <div>
+          <h2>O que os testes mostraram</h2>
+          <p>São 12 testes automatizados. Um deles mede a afinação: as cordas saem com erro menor que 5 centésimos de semitom.</p>
+          <p>O reconhecimento foi testado com vídeo e foto de mãos no lugar da câmera. O desenho encaixou nas duas mãos, e o movimento tocou as cordas.</p>
+        </div>
+        <div>
+          <h2>Limites</h2>
+          <ul class="limites">
+            <li>O modelo que acha as mãos é do Google e já vem treinado. O projeto cuida do que vem depois.</li>
+            <li>Pouca luz e mãos cruzadas atrapalham o reconhecimento.</li>
+            <li>Sem placa de vídeo, o som atrasa em relação ao gesto.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contato contato--curto">
+    <a class="contato__email" href="mailto:isaac0410morais@gmail.com">isaac0410morais@gmail.com</a>
+    <a href="index.html#projetos">Ver outros projetos</a>
+  </footer>
+</body>
+</html>

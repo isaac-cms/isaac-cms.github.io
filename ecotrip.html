@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoTrip, turismo sustentável | Isaac Cardoso</title>
+  <meta name="description" content="Estudo de caso do EcoTrip: busca, reserva e cadastro de passeios em JavaScript puro, com foco em organização e acessibilidade.">
+  <meta name="theme-color" content="#070e22">
+  <link rel="canonical" href="https://isaac-cms.github.io/ecotrip.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://isaac-cms.github.io/ecotrip.html">
+  <meta property="og:title" content="EcoTrip, turismo sustentável">
+  <meta property="og:description" content="Busca, reserva e cadastro de passeios em JavaScript puro.">
+  <meta property="og:image" content="https://isaac-cms.github.io/assets/images/compartilhar.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="caso">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="caso__topo">
+    <nav class="menu" aria-label="Principal">
+      <a class="marca" href="index.html">Isaac Cardoso</a>
+      <a href="index.html#projetos">Voltar aos projetos</a>
+    </nav>
+    <h1>EcoTrip</h1>
+    <div class="duplas">
+      <p class="caso__resumo">Página de turismo sustentável em que a pessoa encontra um passeio, reserva a vaga e cadastra novos destinos. Projeto integrador do 2º período de ADS.</p>
+      <div class="caso__dados">
+        <p class="tecnologias">HTML, CSS, JavaScript, SVG e Canvas</p>
+        <div class="acoes"><a class="botao" href="https://github.com/isaac-cms/projeto-integrador-frontend-isaac-cardoso">Ver o código</a></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="secao secao--clara">
+      <div class="duplas">
+        <h2>O desafio: uma tela que muda o tempo todo, sem nenhuma biblioteca</h2>
+        <div>
+          <p>Busca, filtros, reserva, remoção e cadastro mexem na mesma lista. Sem organização, cada botão altera um pedaço da página e os números deixam de bater.</p>
+          <p>A solução foi ter uma única fonte de dados. Toda ação muda essa lista, e uma mesma função filtra, calcula o resumo e desenha a tela de novo.</p>
+        </div>
+      </div>
+      <div class="telas-celular">
+        <img src="assets/images/ecotrip-celular-inicio.jpg" width="750" height="1624" loading="lazy" alt="Início do EcoTrip no celular">
+        <img src="assets/images/ecotrip-celular-menu.jpg" width="750" height="1624" loading="lazy" alt="Menu do EcoTrip aberto no celular">
+        <img src="assets/images/ecotrip-celular-busca.jpg" width="750" height="1624" loading="lazy" alt="Busca, filtros e resumo dos passeios no celular">
+      </div>
+    </section>
+
+    <section class="secao">
+      <h2>Quatro decisões do código</h2>
+      <div class="decisoes decisoes--fim">
+        <article><h3>Funções pequenas e separadas</h3><p>Calcular vagas, filtrar e resumir só recebem dados e devolvem um resultado. Quem desenha a tela é outra parte do código.</p></article>
+        <article><h3>Um ouvinte para a lista inteira</h3><p>Os cliques são tratados na lista, não em cada botão. Assim, um passeio cadastrado depois já funciona sem código extra.</p></article>
+        <article><h3>Texto digitado nunca vira código</h3><p>O que a pessoa escreve entra na página como texto puro, sem innerHTML. Isso evita que um cadastro injete código.</p></article>
+        <article><h3>Uso com teclado e leitor de tela</h3><p>O foco volta ao lugar certo depois de uma reserva, o menu fecha com Esc e o resumo da busca é anunciado.</p></article>
+      </div>
+    </section>
+
+    <section class="secao secao--clara">
+      <div class="duplas">
+        <div>
+          <h2>Como foi organizado</h2>
+          <p>Branches, Pull Requests e commits padronizados no GitHub, com um README que liga cada requisito à linha do código em que foi atendido. O projeto também passou por avaliação de um colega.</p>
+        </div>
+        <div>
+          <h2>Limites e próximos passos</h2>
+          <ul class="limites">
+            <li>Reservas e cadastros somem ao recarregar a página, porque não há banco de dados.</li>
+            <li>Ainda não há testes automatizados.</li>
+            <li>O próximo passo seria uma API para guardar passeios e reservas.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contato contato--curto">
+    <a class="contato__email" href="mailto:isaac0410morais@gmail.com">isaac0410morais@gmail.com</a>
+    <a href="index.html#projetos">Ver outros projetos</a>
+  </footer>
+</body>
+</html>

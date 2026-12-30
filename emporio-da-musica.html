@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Empório da Música, agente de atendimento com IA | Isaac Cardoso</title>
+  <meta name="description" content="Estudo de caso de um agente de atendimento em Python: function calling, RAG, regras em código, testes e limites.">
+  <meta name="theme-color" content="#070e22">
+  <link rel="canonical" href="https://isaac-cms.github.io/emporio-da-musica.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://isaac-cms.github.io/emporio-da-musica.html">
+  <meta property="og:title" content="Empório da Música, agente de atendimento com IA">
+  <meta property="og:description" content="Como um agente consulta dados e regras antes de responder ao cliente.">
+  <meta property="og:image" content="https://isaac-cms.github.io/assets/images/compartilhar.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="caso">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="caso__topo">
+    <nav class="menu" aria-label="Principal">
+      <a class="marca" href="index.html">Isaac Cardoso</a>
+      <a href="index.html#projetos">Voltar aos projetos</a>
+    </nav>
+    <h1>Empório da Música</h1>
+    <div class="duplas">
+      <p class="caso__resumo">Protótipo de agente que atende clientes de uma loja fictícia de instrumentos musicais, com respostas baseadas em dados e regras, não em palpites do modelo.</p>
+      <div class="caso__dados">
+        <p class="tecnologias">Python, function calling, RAG com TF‑IDF, pytest</p>
+        <div class="acoes"><a class="botao" href="https://github.com/isaac-cms/projeto-emporio-da-musica">Ver o código</a></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="secao secao--clara">
+      <div class="duplas">
+        <h2>O problema: um modelo de linguagem pode inventar um preço</h2>
+        <div>
+          <p>No atendimento, um preço, prazo ou desconto errado vira prejuízo e quebra a confiança do cliente. E os pedidos guardam dados pessoais, que não podem vazar em uma conversa.</p>
+          <p>A solução foi separar os papéis. O modelo entende a pergunta e escreve a resposta. O código consulta os dados, calcula e aplica as regras da loja.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao">
+      <h2>Quatro decisões e o que ficou de fora</h2>
+      <div class="decisoes">
+        <article><h3>Funções definidas, não SQL livre</h3><p>Deixar o modelo escrever consultas sobre dados de clientes abriria risco de vazamento. Com 8 ferramentas, ele só acessa o que cada função permite.</p></article>
+        <article><h3>Regras em Python, não no prompt</h3><p>Promoções, parcelas, prazos de devolução e frete são calculados em código. O resultado é sempre o mesmo e pode ser testado.</p></article>
+        <article><h3>TF‑IDF, não embeddings</h3><p>O manual tem 8 páginas. A busca por termos resolve nesse tamanho, sem custo de API, e cada trecho aponta a seção de origem.</p></article>
+        <article><h3>Identidade antes do pedido</h3><p>O cliente informa o número e o contato do cadastro. Se algo não confere, o agente nega o acesso sem dizer qual dado falhou.</p></article>
+      </div>
+      <div class="duplas">
+        <div>
+          <h2>Os dados tinham armadilhas</h2>
+          <p class="suave">O material da loja trazia conflitos. Em vez de escolher um lado em silêncio, o agente segue uma regra clara ou indica a equipe para resolver.</p>
+        </div>
+        <dl class="achados">
+          <div><dt>Só 4 de 24 promoções estavam ativas</dt><dd>As vencidas nunca são oferecidas.</dd></div>
+          <div><dt>O manual cita 30 e 90 dias para defeitos</dt><dd>O agente não escolhe sozinho: orienta o cliente a confirmar com a equipe.</dd></div>
+          <div><dt>Dois pedidos tinham total diferente da soma</dt><dd>Vale o total registrado, sem recalcular.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="secao secao--clara">
+      <div class="duplas">
+        <div>
+          <h2>O que está testado</h2>
+          <p>Busca no manual, preços, promoções, identidade, prazos de devolução, parcelas, frete, horário de atendimento e o ciclo do agente.</p>
+          <pre class="terminal">python -m pytest -q tests
+<strong>10 passed</strong></pre>
+        </div>
+        <div>
+          <h2>Limites e próximos passos</h2>
+          <ul class="limites">
+            <li>Os testes cobrem o código, não a qualidade do texto. Falta um conjunto de perguntas para avaliar as respostas.</li>
+            <li>Faltam testes contra tentativas de manipular o agente.</li>
+            <li>Os dados vêm de arquivos CSV. O próximo passo é uma API com FastAPI e PostgreSQL.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="caso__credito">Projeto desenvolvido com apoio de IA.</p>
+    </section>
+  </main>
+
+  <footer class="contato contato--curto">
+    <a class="contato__email" href="mailto:isaac0410morais@gmail.com">isaac0410morais@gmail.com</a>
+    <a href="index.html#projetos">Ver outros projetos</a>
+  </footer>
+</body>
+</html>

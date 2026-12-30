@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Isaac Cardoso | IA e back-end</title>
+  <meta name="description" content="Portfólio de Isaac Cardoso, estudante de Análise e Desenvolvimento de Sistemas em João Pessoa. Projetos com IA, back-end e web.">
+  <meta name="theme-color" content="#070e22">
+  <link rel="canonical" href="https://isaac-cms.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://isaac-cms.github.io/">
+  <meta property="og:title" content="Isaac Cardoso | IA e back-end">
+  <meta property="og:description" content="Estudante de ADS em busca de estágio em Inteligência Artificial ou back-end. Conheça meus projetos.">
+  <meta property="og:image" content="https://isaac-cms.github.io/assets/images/compartilhar.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="inicio">
+  <a class="pular" href="#projetos">Pular para os projetos</a>
+
+  <header class="abertura">
+    <div class="abertura__texto">
+      <nav class="menu" aria-label="Principal">
+        <a class="marca" href="#inicio">Isaac Cardoso</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <div class="abertura__mensagem">
+        <h1>Desenvolvo aplicações com IA e back-end</h1>
+        <p>Sou Isaac Cardoso, estudante de Análise e Desenvolvimento de Sistemas. Busco estágio em Inteligência Artificial ou back-end.</p>
+        <div class="acoes">
+          <a class="botao" href="#projetos">Ver projetos
+            <svg aria-hidden="true" width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 1v15M2 10l6 6 6-6"/></svg>
+          </a>
+          <a href="https://github.com/isaac-cms">GitHub</a>
+          <a href="https://www.linkedin.com/in/isaac-cardoso-44b298323">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <div class="abertura__foto">
+      <img src="assets/images/isaac-cardoso.jpg" width="790" height="1246" fetchpriority="high" alt="Isaac Cardoso, de óculos, camisa branca e paletó escuro">
+    </div>
+  </header>
+
+  <main>
+    <section class="secao" id="projetos">
+      <div class="duplas projeto__topo surge">
+        <h2>Empório da Música, um agente que consulta os dados antes de responder</h2>
+        <div>
+          <p class="suave">Atendimento para uma loja fictícia de instrumentos. O modelo de linguagem conduz a conversa; preços, prazos e descontos são calculados em código.</p>
+          <p class="tecnologias">Python, function calling, RAG com TF‑IDF, pytest</p>
+        </div>
+      </div>
+
+      <div class="caminho">
+        <div class="caminho__topo">
+          <h3>Veja o caminho de uma pergunta</h3>
+          <div class="caminho__opcoes" role="group" aria-label="Escolha uma pergunta">
+            <button type="button" data-exemplo="frete" aria-pressed="true">Frete</button>
+            <button type="button" data-exemplo="pedido" aria-pressed="false">Pedido</button>
+            <button type="button" data-exemplo="catalogo" aria-pressed="false">Fora do catálogo</button>
+          </div>
+        </div>
+        <ol class="etapas" aria-live="polite">
+          <li><h4>Cliente pergunta</h4><p id="pergunta">Moro em Campo Grande e minha compra deu R$&nbsp;620. Quanto pago de frete?</p></li>
+          <li><h4>Modelo decide</h4><p>Entende o pedido e escolhe uma ferramenta</p></li>
+          <li><h4>Python executa</h4>
+            <ul class="ferramentas">
+              <li data-ferramenta="buscar_produtos">buscar_produtos</li>
+              <li data-ferramenta="detalhes_produto">detalhes_produto</li>
+              <li data-ferramenta="consultar_pedido">consultar_pedido</li>
+              <li data-ferramenta="avaliar_devolucao">avaliar_devolucao</li>
+              <li data-ferramenta="buscar_politicas">buscar_politicas</li>
+              <li data-ferramenta="status_loja">status_loja</li>
+              <li data-ferramenta="calcular_parcelamento">calcular_parcelamento</li>
+              <li data-ferramenta="calcular_frete" class="ativa">calcular_frete</li>
+            </ul>
+          </li>
+          <li class="etapas__resposta"><h4>Agente responde</h4><p id="resposta">Sai de graça: acima de R$&nbsp;500 a entrega é por nossa conta. Chega em 1 a 3 dias úteis.</p></li>
+        </ol>
+        <p class="nota">Conversa ilustrativa, com as ferramentas e regras reais do projeto.</p>
+      </div>
+
+      <div class="destaques">
+        <div><h3>Regras no código, não no modelo</h3><p>São 8 ferramentas com funções definidas. O modelo não escreve consultas livres sobre dados de clientes.</p></div>
+        <div><h3>Identidade antes do pedido</h3><p>O agente exige o número e um contato do cadastro. Se algo não confere, ele não diz qual dado falhou.</p></div>
+        <div><h3>Comportamento testado</h3><p>São 10 testes automatizados sobre preços, prazos, promoções, identidade e o ciclo do agente.</p></div>
+      </div>
+      <div class="acoes">
+        <a class="botao" href="emporio-da-musica.html">Ler o estudo de caso</a>
+        <a href="https://github.com/isaac-cms/projeto-emporio-da-musica">Ver o código</a>
+      </div>
+    </section>
+
+    <section class="secao secao--clara" aria-label="Outros projetos">
+      <article class="duplas vitrine">
+        <div class="vitrine__texto">
+          <h2>Detetive de golpes, que explica o que achou</h2>
+          <p>A pessoa cola uma mensagem suspeita e vê o risco, com os trechos estranhos marcados e o motivo de cada um.</p>
+          <p>Regras escritas à mão trabalham junto com um modelo treinado. O Python roda no próprio navegador, então a mensagem não sai do aparelho.</p>
+          <div class="acoes">
+            <a class="botao" href="detetive-de-golpes.html">Ler o estudo de caso</a>
+            <a href="https://isaac-cms.github.io/detetive-de-golpes/">Testar o detetive</a>
+          </div>
+        </div>
+        <div class="vitrine__imagem">
+          <img src="assets/images/detetive.jpg" width="1800" height="1200" loading="lazy" alt="Detetive de golpes: mensagem de falso parente com risco alto, três trechos marcados e a explicação de cada sinal">
+        </div>
+      </article>
+
+      <article class="duplas vitrine vitrine--invertida">
+        <div class="vitrine__texto">
+          <h2>Radar de vagas, com anúncios reais</h2>
+          <p>Lê as vagas de tecnologia abertas agora no GitHub, compara com um currículo e ordena pela compatibilidade, explicando cada ponto da nota.</p>
+          <p>A versão completa tem API com contas, login e PostgreSQL. O mesmo motor em Python roda nela e na página pública.</p>
+          <div class="acoes">
+            <a class="botao" href="radar-de-vagas.html">Ler o estudo de caso</a>
+            <a href="https://isaac-cms.github.io/radar-de-vagas/">Testar o radar</a>
+          </div>
+        </div>
+        <div class="vitrine__imagem">
+          <img src="assets/images/radar.jpg" width="1800" height="1200" loading="lazy" alt="Radar de vagas: a pessoa cola o currículo e o radar compara com as vagas abertas">
+        </div>
+      </article>
+
+      <article class="duplas vitrine">
+        <div class="vitrine__texto">
+          <h2>Maestro no ar, música com as mãos</h2>
+          <p>A câmera acompanha a ponta dos dedos, e a pessoa toca harpa, teremim e bateria no ar. Sem câmera, funciona com mouse, toque e teclado.</p>
+          <p>Os sons são calculados na hora, sem arquivos de áudio. A imagem da câmera não sai do aparelho.</p>
+          <div class="acoes">
+            <a class="botao" href="maestro-no-ar.html">Ler o estudo de caso</a>
+            <a href="https://isaac-cms.github.io/maestro-no-ar/">Tocar agora</a>
+          </div>
+        </div>
+        <div class="vitrine__imagem">
+          <img src="assets/images/maestro.jpg" width="1800" height="1200" loading="lazy" alt="Maestro no ar: título grande sobre dez cordas coloridas de uma harpa, com botões para tocar com as mãos ou sem câmera">
+        </div>
+      </article>
+
+      <article class="duplas vitrine vitrine--invertida">
+        <div class="vitrine__texto">
+          <h2>EcoTrip, turismo sustentável</h2>
+          <p>Projeto integrador da faculdade. A pessoa busca e filtra passeios, reserva vagas e cadastra novos destinos, no computador ou no celular.</p>
+          <p>Tudo em HTML, CSS e JavaScript, sem bibliotecas, com gráficos em SVG e Canvas.</p>
+          <div class="acoes">
+            <a class="botao" href="ecotrip.html">Ler o estudo de caso</a>
+            <a href="https://github.com/isaac-cms/projeto-integrador-frontend-isaac-cardoso">Ver o código</a>
+          </div>
+        </div>
+        <div class="vitrine__telas">
+          <img src="assets/images/ecotrip-passeios.jpg" width="1280" height="1092" loading="lazy" alt="EcoTrip no computador: busca, filtros e seis passeios com suas vagas">
+          <img src="assets/images/ecotrip-celular.jpg" width="750" height="1537" loading="lazy" alt="EcoTrip no celular: busca, filtros e resumo dos passeios">
+        </div>
+      </article>
+
+      <article class="duplas vitrine">
+        <div class="vitrine__texto">
+          <h2>Pokédex com cartão em 3D e batalha</h2>
+          <p>A pessoa busca um Pokémon, gira o cartão, vê fraquezas e resistências e disputa uma batalha por turnos, com golpes, precisão e placar.</p>
+          <p>Os dados vêm da PokéAPI. O multiplicador de cada golpe é calculado pela tabela de tipos, inclusive quando não tem efeito.</p>
+          <div class="acoes">
+            <a class="botao" href="https://isaac-cms.github.io/pokedex/">Abrir a Pokédex</a>
+            <a href="https://github.com/isaac-cms/pokedex">Ver o código</a>
+          </div>
+        </div>
+        <div class="vitrine__video">
+          <video data-video src="assets/video/pokedex.mp4" poster="assets/images/pokedex.jpg" width="1016" height="762" muted loop playsinline controls preload="none" aria-label="Pokédex em uso: o cartão gira em 3D e uma batalha por turnos acontece"></video>
+        </div>
+      </article>
+
+      <article class="duplas vitrine vitrine--invertida">
+        <div class="vitrine__texto">
+          <h2>Minha Vitrine, com plano B</h2>
+          <p>Catálogo que busca os produtos em uma API em tempo real e filtra por categoria, com aviso de carregamento e mensagem de erro.</p>
+          <p>Se a API principal sai do ar, a página tenta uma segunda fonte sozinha, antes de mostrar qualquer erro.</p>
+          <div class="acoes">
+            <a class="botao" href="https://isaac-cms.github.io/minha-vitrine/">Abrir a vitrine</a>
+            <a href="https://github.com/isaac-cms/minha-vitrine">Ver o código</a>
+          </div>
+        </div>
+        <div class="vitrine__imagem">
+          <img src="assets/images/minha-vitrine.jpg" width="1194" height="816" loading="lazy" alt="Minha Vitrine: filtros por categoria e cartões de produtos com foto e preço">
+        </div>
+      </article>
+
+      <article class="duplas vitrine">
+        <div class="vitrine__texto">
+          <h2>Vitrine no Ar, com API própria</h2>
+          <p>Loja de demonstração em que a página não guarda os produtos: ela pede a lista a uma API escrita para o projeto e publicada junto com o site.</p>
+          <p>O carrinho abre em um painel com quantidade, remoção e total, e continua salvo se a pessoa sair da página.</p>
+          <div class="acoes">
+            <a class="botao" href="https://vitrine-no-ar-omega.vercel.app">Abrir a loja</a>
+            <a href="https://github.com/isaac-cms/vitrine-no-ar">Ver o código</a>
+          </div>
+        </div>
+        <div class="vitrine__imagem">
+          <img class="com-borda" src="assets/images/vitrine-no-ar.jpg" width="808" height="624" loading="lazy" alt="Vitrine no Ar: caneca do programador e camiseta Olá, mundo, com preço e parcelas">
+        </div>
+      </article>
+    </section>
+
+    <section class="secao" id="sobre">
+      <div class="duplas sobre">
+        <div>
+          <h2>Sobre mim</h2>
+          <p class="sobre__chamada">Estudo Análise e Desenvolvimento de Sistemas e quero construir minha carreira onde a Engenharia de Software encontra a Inteligência Artificial.</p>
+          <p class="suave">Meu interesse está em agentes inteligentes e no back-end que os torna confiáveis: aplicações completas, da regra de negócio à resposta que chega ao usuário. No estágio, busco aprender com um time, assumir tarefas reais e evoluir com revisão de código.</p>
+        </div>
+        <dl class="ficha">
+          <div><dt>Formação</dt><dd>ADS no UNIPÊ, 3º período<br>Conclusão prevista para dezembro de 2027</dd></div>
+          <div><dt>Localização</dt><dd>João Pessoa, Paraíba</dd></div>
+          <div><dt>Modelo de trabalho</dt><dd>Remoto ou híbrido</dd></div>
+          <div><dt>Inglês</dt><dd>Intermediário</dd></div>
+        </dl>
+      </div>
+      <dl class="conhecimentos">
+        <div><dt>Nos projetos de IA</dt><dd>Python, APIs de LLM, function calling, RAG, scikit-learn, visão computacional, pytest</dd></div>
+        <div><dt>No back-end</dt><dd>FastAPI, PostgreSQL, SQLAlchemy, Alembic, Docker, GitHub Actions</dd></div>
+        <div><dt>Nos projetos web</dt><dd>JavaScript, HTML, CSS, Web Audio, consumo de APIs, Git e GitHub</dd></div>
+        <div><dt>Estou estudando</dt><dd>SQL, PostgreSQL, MongoDB, Docker, C</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="contato" id="contato">
+    <h2>Vamos conversar sobre a vaga?</h2>
+    <a class="contato__email" href="mailto:isaac0410morais@gmail.com">isaac0410morais@gmail.com</a>
+    <div class="contato__links">
+      <span>© 2026 Isaac Cardoso</span>
+      <a href="https://github.com/isaac-cms">GitHub</a>
+      <a href="https://www.linkedin.com/in/isaac-cardoso-44b298323">LinkedIn</a>
+    </div>
+  </footer>
+  <script src="js/caminho.js"></script>
+  <script src="js/video.js"></script>
+</body>
+</html>
