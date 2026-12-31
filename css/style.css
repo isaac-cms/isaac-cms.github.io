@@ -159,9 +159,32 @@ a.botao:hover { background: #ffd08a; color: var(--noite); }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  @supports (animation-timeline: view()) {
-    .surge { animation: surgir linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
-  }
 }
 @media (prefers-reduced-motion: reduce) { a { transition: none; } }
-@keyframes surgir { from { opacity: 0; transform: translateY(48px); } }
+
+/* Página inicial: o conteúdo aparece aos poucos (js/revelar.js).
+   Sem JavaScript, na impressão ou com pouco movimento, tudo já nasce visível. */
+@media screen {
+  .espera .abertura__mensagem, .espera .abertura__foto { visibility: hidden; }
+  .anima { --curva: cubic-bezier(.2, .8, .2, 1); }
+  .anima .letra { opacity: 0; }
+  .anima .letra.on { opacity: 1; }
+  .anima .palavra { white-space: nowrap; }
+  .anima .letra.cursor { position: relative; }
+  .anima .letra.cursor::after { content: ""; position: absolute; left: calc(100% + 5px); top: .16em; width: .07em; height: .92em; background: var(--ambar); }
+  .anima.pronto .letra.cursor::after { animation: piscar .5s steps(1) 4 forwards; }
+
+  .anima [data-r] { opacity: 0; transform: translateY(14px); }
+  .anima [data-r="menu"] { transform: translateY(-14px); }
+  .anima [data-r="imagem"] { transform: none; }
+  .anima [data-r="etapa"] { transform: translateX(-26px); }
+  .anima [data-r].on { opacity: 1; transform: none; transition: opacity .45s ease-out var(--d, 0s), transform .5s var(--curva) var(--d, 0s); }
+
+  .anima .abertura__foto { overflow: hidden; clip-path: inset(100% 0 0 0); }
+  .anima.foto .abertura__foto { clip-path: inset(0); transition: clip-path .7s var(--curva); }
+  .anima .abertura__foto img { filter: brightness(.35); transform: scale(1.08); }
+  .anima.foto .abertura__foto img { filter: none; transform: none; transition: transform 1.2s var(--curva), filter 1s ease .1s; }
+  @keyframes piscar { 50% { opacity: 0; } 100% { opacity: 0; } }
+
+  @media (max-width: 960px) { .anima [data-r="etapa"] { --d: 0s !important; transform: translateY(26px); } .anima [data-r="etapa"].on { transform: none; } }
+}

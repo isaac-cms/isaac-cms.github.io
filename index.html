@@ -19,6 +19,11 @@
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Evita que o título pisque antes da animação. Se ela não carregar, tudo aparece em 2 segundos.
+    document.documentElement.classList.add('espera');
+    setTimeout(() => document.documentElement.classList.remove('espera'), 2000);
+  </script>
 </head>
 <body id="inicio">
   <a class="pular" href="#projetos">Pular para os projetos</a>
@@ -50,7 +55,7 @@
 
   <main>
     <section class="secao" id="projetos">
-      <div class="duplas projeto__topo surge">
+      <div class="duplas projeto__topo">
         <h2>Empório da Música, um agente que consulta os dados antes de responder</h2>
         <div>
           <p class="suave">Atendimento para uma loja fictícia de instrumentos. O modelo de linguagem conduz a conversa; preços, prazos e descontos são calculados em código.</p>
@@ -285,5 +290,6 @@
   </footer>
   <script src="js/caminho.js"></script>
   <script src="js/video.js"></script>
+  <script src="js/revelar.js"></script>
 </body>
 </html>
