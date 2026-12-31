@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desenhe que eu adivinho | Isaac Cardoso</title>
+  <meta name="description" content="Estudo de caso do Desenhe que eu adivinho: rede neural treinada do zero no GitHub Actions e refeita em JavaScript, com 94,6% de acerto.">
+  <meta name="theme-color" content="#070e22">
+  <link rel="canonical" href="https://isaac-cms.github.io/desenhe-que-eu-adivinho.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://isaac-cms.github.io/desenhe-que-eu-adivinho.html">
+  <meta property="og:title" content="Desenhe que eu adivinho">
+  <meta property="og:description" content="Uma rede neural treinada do zero que adivinha desenhos no navegador.">
+  <meta property="og:image" content="https://isaac-cms.github.io/assets/images/compartilhar.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="caso">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="caso__topo">
+    <nav class="menu" aria-label="Principal">
+      <a class="marca" href="index.html">Isaac Cardoso</a>
+      <a href="index.html#projetos">Voltar aos projetos</a>
+    </nav>
+    <h1>Desenhe que eu adivinho</h1>
+    <div class="duplas">
+      <p class="caso__resumo">Uma rede neural treinada do zero que adivinha o desenho a cada traço e mostra, por dentro, como chegou à resposta.</p>
+      <div class="caso__dados">
+        <p class="tecnologias">Python, PyTorch, GitHub Actions, JavaScript</p>
+        <div class="acoes"><a class="botao" href="https://isaac-cms.github.io/desenhe-que-eu-adivinho/">Desenhar agora</a><a href="https://github.com/isaac-cms/desenhe-que-eu-adivinho">Ver o código</a></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="secao secao--clara">
+      <div class="duplas">
+        <h2>O desafio: treinar em um lugar e pensar em outro</h2>
+        <div>
+          <p>O treino precisa de milhares de desenhos e de uma biblioteca pesada. A página precisa abrir rápido, responder a cada traço e não ter custo.</p>
+          <p>A solução foi separar as duas partes. O GitHub treina a rede com PyTorch e grava um arquivo de 164 KB. A página refaz a mesma conta em JavaScript, em poucos milissegundos.</p>
+        </div>
+      </div>
+      <div class="telas-celular">
+        <img src="assets/images/desenhe-celular-1.jpg" width="750" height="1624" loading="lazy" alt="Uma casa desenhada no celular e a resposta da rede">
+        <img src="assets/images/desenhe-celular-2.jpg" width="750" height="1624" loading="lazy" alt="O que cada camada da rede enxerga em um peixe desenhado">
+        <img src="assets/images/desenhe-celular-3.jpg" width="750" height="1624" loading="lazy" alt="Resultado da prova: 94,6% de acerto e o que a rede mais acerta e mais erra">
+      </div>
+    </section>
+
+    <section class="secao">
+      <h2>Quatro decisões do código</h2>
+      <div class="decisoes decisoes--fim">
+        <article><h3>A mesma imagem dos dois lados</h3><p>Se a página pintasse o traço diferente do treino, a rede erraria sem motivo aparente. Um teste compara as duas ponto por ponto.</p></article>
+        <article><h3>Gabarito para a conta em JavaScript</h3><p>O treino grava desenhos com as respostas certas. O modelo só é publicado se a versão da página chegar aos mesmos números.</p></article>
+        <article><h3>Treino que se repete</h3><p>Um processo automático baixa os dados, treina, confere e publica. Qualquer pessoa pode rodar de novo, sem custo.</p></article>
+        <article><h3>Prova guardada até o fim</h3><p>Os desenhos ficam em três grupos: treinar, escolher a melhor versão e fazer a prova. O último só é usado uma vez.</p></article>
+      </div>
+    </section>
+
+    <section class="secao secao--clara">
+      <div class="duplas">
+        <div>
+          <h2>O que a prova mostrou</h2>
+          <p>Treinada com 288 mil desenhos, a rede acertou 94,6% de 36 mil que nunca tinha visto. Em 98,8% das vezes, a resposta certa estava entre os três primeiros palpites.</p>
+          <p>O envelope é o mais fácil, com 99%. A lua é a mais difícil, com 82%, porque se confunde com a banana.</p>
+        </div>
+        <div>
+          <h2>Limites</h2>
+          <ul class="limites">
+            <li>Ela conhece só 30 coisas e sempre escolhe uma delas.</li>
+            <li>A prova usou desenhos da mesma fonte do treino. Na página, o acerto pode ser menor.</li>
+            <li>Aprendeu com rabiscos rápidos, então um desenho muito caprichado pode confundir.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contato contato--curto">
+    <a class="contato__email" href="mailto:isaac0410morais@gmail.com">isaac0410morais@gmail.com</a>
+    <a href="index.html#projetos">Ver outros projetos</a>
+  </footer>
+</body>
+</html>
