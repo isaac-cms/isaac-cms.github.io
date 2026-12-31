@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Porteiro de IA | Isaac Cardoso</title>
+  <meta name="description" content="Estudo de caso do Porteiro de IA: um servidor MCP que confere cada consulta de uma IA antes de ela chegar ao PostgreSQL.">
+  <meta name="theme-color" content="#070e22">
+  <link rel="canonical" href="https://isaac-cms.github.io/porteiro-de-ia.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://isaac-cms.github.io/porteiro-de-ia.html">
+  <meta property="og:title" content="Porteiro de IA">
+  <meta property="og:description" content="Um servidor MCP que confere cada consulta de uma IA antes do banco.">
+  <meta property="og:image" content="https://isaac-cms.github.io/assets/images/compartilhar.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="caso">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="caso__topo">
+    <nav class="menu" aria-label="Principal">
+      <a class="marca" href="index.html">Isaac Cardoso</a>
+      <a href="index.html#projetos">Voltar aos projetos</a>
+    </nav>
+    <h1>Porteiro de IA</h1>
+    <div class="duplas">
+      <p class="caso__resumo">Uma ponte segura entre assistentes de IA e o banco de uma empresa: libera o que é útil, barra o que é reservado e anota tudo.</p>
+      <div class="caso__dados">
+        <p class="tecnologias">Python, MCP, PostgreSQL, Docker</p>
+        <div class="acoes"><a class="botao" href="https://isaac-cms.github.io/porteiro-de-ia/">Tentar furar</a><a href="https://github.com/isaac-cms/porteiro-de-ia">Ver o código</a></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="secao secao--clara">
+      <div class="duplas">
+        <h2>O desafio: dar acesso sem dar poder demais</h2>
+        <div>
+          <p>Uma IA ligada direto ao banco pode pedir dados pessoais, travar o sistema ou ser enganada por um texto malicioso e tentar apagar uma tabela.</p>
+          <p>O porteiro fica no meio. Ele lê cada consulta e confere o comando, as tabelas, as funções e todas as colunas. O que ele não consegue conferir não passa.</p>
+        </div>
+      </div>
+      <div class="telas-celular">
+        <img src="assets/images/porteiro-celular-1.jpg" width="750" height="1624" loading="lazy" alt="Lista de pedidos comuns e de tentativas de furar as regras, no celular">
+        <img src="assets/images/porteiro-celular-2.jpg" width="750" height="1624" loading="lazy" alt="Pedido de nome e CPF barrado, com o motivo e a etapa em que parou">
+        <img src="assets/images/porteiro-celular-3.jpg" width="750" height="1624" loading="lazy" alt="Pedido liberado, com a tabela das cidades que mais compram">
+      </div>
+    </section>
+
+    <section class="secao">
+      <h2>Quatro decisões do código</h2>
+      <div class="decisoes decisoes--fim">
+        <article><h3>Duas barreiras</h3><p>Se uma consulta enganar o porteiro, o usuário da IA no banco só tem permissão de leitura nas colunas liberadas.</p></article>
+        <article><h3>Lista do que pode</h3><p>As regras dizem o que é permitido, não o que é proibido. Uma função ou tabela nova começa barrada.</p></article>
+        <article><h3>Anotar sem poder apagar</h3><p>Toda tentativa fica registrada. O usuário que anota não consegue ler nem apagar o registro.</p></article>
+        <article><h3>A resposta ensina</h3><p>Quando barra, o porteiro diz o motivo. Assim, a IA pode corrigir o pedido sem descobrir detalhes internos do banco.</p></article>
+      </div>
+    </section>
+
+    <section class="secao secao--clara">
+      <div class="duplas">
+        <div>
+          <h2>O que os testes mostraram</h2>
+          <p>Foram 82 ataques escritos para o projeto. O porteiro barra todos. O banco sozinho barra 67, e os 15 que ele executou não revelaram nenhum dado reservado.</p>
+          <p>A primeira versão deixou passar 8. O pior pedia a linha inteira do cliente sem citar o CPF. Cada um virou um teste. Hoje são 258, com banco e cliente MCP de verdade.</p>
+        </div>
+        <div>
+          <h2>Limites</h2>
+          <ul class="limites">
+            <li>Passar nos testes não prova que não existe outro jeito de furar.</li>
+            <li>Totais de grupos muito pequenos podem revelar algo sobre uma pessoa.</li>
+            <li>A IA ainda pode entender mal um dado que foi liberado.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contato contato--curto">
+    <a class="contato__email" href="mailto:isaac0410morais@gmail.com">isaac0410morais@gmail.com</a>
+    <a href="index.html#projetos">Ver outros projetos</a>
+  </footer>
+</body>
+</html>
